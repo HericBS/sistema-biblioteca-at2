@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Bibliotecário</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-6 font-sans">
+
+    <div class="max-w-6xl mx-auto flex justify-between items-center mb-8">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-800">Área do Bibliotecário</h1>
+            <p class="text-gray-600 mt-1">Gestão de acervo e empréstimos</p>
+        </div>
+        <button onclick="fazerLogout()" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-4 rounded-lg shadow transition-colors">
+            Sair do Sistema
+        </button>
+    </div>
+
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200 lg:col-span-1 h-fit">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Cadastrar Novo Livro</h3>
+            <form id="formNovoLivro" class="space-y-4">
+                <input type="text" id="titulo" placeholder="Título do Livro" required 
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                <input type="text" id="autor" placeholder="Autor" required 
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                <input type="number" id="ano" placeholder="Ano de Publicação" 
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                <input type="number" id="quantidade" placeholder="Quantidade Inicial" required 
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition-colors mt-2">
+                    Adicionar ao Acervo
+                </button>
+            </form>
+        </div>
+
+        <div class="lg:col-span-2 space-y-8">
+            
+            <div class="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden">
+                <div class="p-6 border-b border-gray-200 bg-gray-50">
+                    <h3 class="text-lg font-bold text-gray-800">Catálogo de Livros</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200 text-sm">
+                        <thead class="bg-gray-100">
+                            <tr>
+                                <th class="px-6 py-3 text-left font-semibold text-gray-700">ID</th>
+                                <th class="px-6 py-3 text-left font-semibold text-gray-700">Título</th>
+                                <th class="px-6 py-3 text-left font-semibold text-gray-700">Autor</th>
+                                <th class="px-6 py-3 text-left font-semibold text-gray-700">Ano</th>
+                                <th class="px-6 py-3 text-center font-semibold text-gray-700">Qtd</th>
+                                <th class="px-6 py-3 text-center font-semibold text-gray-700">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaLivros" class="bg-white divide-y divide-gray-200">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden">
+                <div class="p-6 border-b border-gray-200 bg-gray-50">
+                    <h3 class="text-lg font-bold text-gray-800">Controle de Empréstimos Pendentes</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200 text-sm">
+                        <thead class="bg-gray-100">
+                            <tr>
+                                <th class="px-6 py-3 text-left font-semibold text-gray-700">Leitor</th>
+                                <th class="px-6 py-3 text-left font-semibold text-gray-700">Livro</th>
+                                <th class="px-6 py-3 text-left font-semibold text-gray-700">Empréstimo</th>
+                                <th class="px-6 py-3 text-left font-semibold text-gray-700">Prevista</th>
+                                <th class="px-6 py-3 text-center font-semibold text-gray-700">Status</th>
+                                <th class="px-6 py-3 text-center font-semibold text-gray-700">Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaEmprestimos" class="bg-white divide-y divide-gray-200">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="bibliotecario.js"></script>
+    <style>
+        #tabelaLivros button, #tabelaEmprestimos button {
+            padding: 4px 8px; border-radius: 6px; font-weight: 600; margin: 0 2px; transition: 0.2s; color: white;
+        }
+        #tabelaLivros button:nth-child(1) { background-color: #eab308; } /* Editar (Amarelo) */
+        #tabelaLivros button:nth-child(1):hover { background-color: #ca8a04; }
+        #tabelaLivros button:nth-child(2) { background-color: #ef4444; } /* Excluir (Vermelho) */
+        #tabelaLivros button:nth-child(2):hover { background-color: #dc2626; }
+        #tabelaEmprestimos button { background-color: #10b981; } /* Aprovar (Verde) */
+        #tabelaEmprestimos button:hover { background-color: #059669; }
+        #tabelaEmprestimos button:disabled { background-color: #d1d5db; cursor: not-allowed; }
+    </style>
+</body>
+</html>

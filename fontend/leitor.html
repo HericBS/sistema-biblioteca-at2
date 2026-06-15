@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Leitor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-6 font-sans">
+
+    <div class="max-w-5xl mx-auto flex justify-between items-center mb-8 bg-white p-6 rounded-xl shadow-md border border-gray-200">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-800">Área do Leitor</h1>
+            <h3 id="boasVindas" class="text-blue-600 font-medium text-lg mt-1"></h3>
+        </div>
+        <button onclick="fazerLogout()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-6 rounded-lg transition-colors">
+            Sair
+        </button>
+    </div>
+
+    <div class="max-w-5xl mx-auto space-y-8">
+
+        <div class="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden">
+            <div class="p-6 border-b border-gray-200 bg-blue-50">
+                <h2 class="text-xl font-bold text-blue-800">📚 Meus Empréstimos</h2>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200 text-sm">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-6 py-3 text-left font-semibold text-gray-700">Livro</th>
+                            <th class="px-6 py-3 text-left font-semibold text-gray-700">Data Prevista</th>
+                            <th class="px-6 py-3 text-center font-semibold text-gray-700">Status</th>
+                            <th class="px-6 py-3 text-center font-semibold text-gray-700">Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaMeusEmprestimos" class="bg-white divide-y divide-gray-200">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden">
+            <div class="p-6 border-b border-gray-200 bg-gray-50">
+                <h2 class="text-xl font-bold text-gray-800">🔍 Catálogo Disponível</h2>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200 text-sm">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-6 py-3 text-left font-semibold text-gray-700">ID</th>
+                            <th class="px-6 py-3 text-left font-semibold text-gray-700">Título</th>
+                            <th class="px-6 py-3 text-left font-semibold text-gray-700">Autor</th>
+                            <th class="px-6 py-3 text-center font-semibold text-gray-700">Ano</th>
+                            <th class="px-6 py-3 text-center font-semibold text-gray-700">Disponível</th>
+                            <th class="px-6 py-3 text-center font-semibold text-gray-700">Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaCatalogo" class="bg-white divide-y divide-gray-200">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="leitor.js"></script>
+    <style>
+        #tabelaCatalogo button {
+            background-color: #2563eb; color: white; padding: 6px 12px; border-radius: 6px; font-weight: 600; transition: 0.2s;
+        }
+        #tabelaCatalogo button:hover { background-color: #1d4ed8; }
+        #tabelaCatalogo button:disabled { background-color: #9ca3af; cursor: not-allowed; }
+        
+        #tabelaMeusEmprestimos button {
+            background-color: #f97316; color: white; padding: 6px 12px; border-radius: 6px; font-weight: 600; transition: 0.2s;
+        }
+        #tabelaMeusEmprestimos button:hover { background-color: #ea580c; }
+        #tabelaMeusEmprestimos button:disabled { background-color: #d1d5db; cursor: not-allowed; }
+    </style>
+</body>
+</html>
